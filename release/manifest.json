@@ -1,7 +1,7 @@
 {
   "package": "SparkHomeAudio",
-  "version": "0.2.26",
+  "version": "0.2.27",
   "architecture": "braswell",
-  "sha256": "c7dae70bb65ee4dd2a7c508b06d51894199a6bc5034fdb199b306e842137369e",
+  "sha256": "b23901aef5067641ba9bdb572f96643125eb30ea9d4fa957b6de980dd74515c8",
   "size": 10209280
 }

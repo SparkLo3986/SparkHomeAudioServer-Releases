@@ -1,7 +1,7 @@
-name: Upload Spark Home Audio 0.2.26 release assets
+name: Upload Spark Home Audio 0.2.27 release assets
 on:
   push:
-    branches: [codex/publish-audio-v0.2.26]
+    branches: [codex/publish-audio-v0.2.27]
 permissions:
   contents: write
 jobs:
@@ -17,4 +17,4 @@ jobs:
           set -eu
           unzip -p SparkHomeAudio-DoP-Windows-x64.zip SparkHomeAudio.Setup.exe > SparkHomeAudio.Setup.exe
           sha256sum -c SHA256SUMS
-          gh release upload v0.2.26 *.spk *.zip SparkHomeAudio.Setup.exe SHA256SUMS manifest.json manifest.sig SparkHomeAudio.apk android-update.json --repo "$GITHUB_REPOSITORY"
+          gh release upload v0.2.27 *.spk *.zip SparkHomeAudio.Setup.exe SHA256SUMS manifest.json manifest.sig SparkHomeAudio.apk android-update.json --repo "$GITHUB_REPOSITORY"
