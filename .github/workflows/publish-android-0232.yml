@@ -1,0 +1,19 @@
+name: Publish Spark Home Audio v0.2.32 Android APK
+on:
+  push:
+    branches: [codex/publish-android-v0.2.32]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the verified APK to the official release
+        working-directory: release-android
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum -c APK-SHA256SUMS
+          gh release upload v0.2.32 SparkHomeAudio.apk android-update.json APK-SHA256SUMS -R "$GITHUB_REPOSITORY"
