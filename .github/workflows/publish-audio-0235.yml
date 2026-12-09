@@ -1,0 +1,16 @@
+name: Publish Spark Home Audio 0.2.35
+on:
+  push:
+    branches: [codex/publish-audio-v0.2.35]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and upload package assets
+        working-directory: release-0235
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sha256sum -c SHA256SUMS && gh release upload v0.2.35 ./* -R "$GITHUB_REPOSITORY"
